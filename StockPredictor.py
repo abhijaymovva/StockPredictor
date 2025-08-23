@@ -38,7 +38,7 @@ def set_seed(seed=42):
 set_seed(42)
 
 # Download 5 years of Apple stock data
-df = yf.download("AAPL", start="2020-01-01", end="2025-01-01", auto_adjust=True)
+df = yf.download("AAPL", start="2015-01-01", end="2025-01-01", auto_adjust=True)
 
 # Flatten multi-index by taking just the first level of each tuple
 df.columns = [col[0] if isinstance(col, tuple) else col for col in df.columns]
@@ -298,6 +298,10 @@ def predict_next_move(stock_symbol, model, scaler, feature_cols, seq_length=50):
     price_now = df['Close'].iloc[-1]
     price_10_days_ago = df['Close'].iloc[-11] if len(df) >= 11 else df['Close'].iloc[0]
     percent_change = abs(price_now - price_10_days_ago) / price_10_days_ago
+    
+    # Fix: Convert to scalar if it's a Series
+    if hasattr(percent_change, 'iloc'):
+        percent_change = percent_change.iloc[0]
 
     # Step 9: Decide prediction with improved rules
     if prob < CONFIDENCE_THRESHOLD or percent_change < FLAT_THRESHOLD:
