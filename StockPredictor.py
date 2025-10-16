@@ -38,7 +38,7 @@ def set_seed(seed=42):
 set_seed(42)
 
 # Download 5 years of Apple stock data
-df = yf.download("AAPL", start="2015-01-01", end="2025-01-01", auto_adjust=True)
+df = yf.download("AAPL", start="2015-01-01", end="2025-08-22", auto_adjust=True)
 
 # Flatten multi-index by taking just the first level of each tuple
 df.columns = [col[0] if isinstance(col, tuple) else col for col in df.columns]
